@@ -1,0 +1,41 @@
+{
+  "cauldron_boiling": {
+    "subtitles": "sounds.shulespotions.cauldron_boiling",
+    "sounds":[
+      "shulespotions:cauldron_boiling"
+    ]
+  },
+  "head_explode": {
+    "subtitles": "sounds.shulespotions.head_explode",
+    "sounds":[
+      "shulespotions:head_explode"
+    ]
+  },
+
+  "sneeze": {
+    "subtitles": "sounds.shulespotions.sneeze",
+    "sounds":[
+      "shulespotions:sneeze"
+    ]
+  },
+
+  "blowing": {
+    "subtitles": "sounds.shulespotions.blowing",
+    "sounds":[
+      "shulespotions:blowing"
+    ]
+  },
+  "selection": {
+    "subtitles": "sounds.shulespotions.selection",
+    "sounds":[
+      "shulespotions:selection"
+    ]
+  },
+
+  "crumbling": {
+    "subtitles": "sounds.shulespotions.crumbling",
+    "sounds":[
+      "shulespotions:crumbling"
+    ]
+  }
+}

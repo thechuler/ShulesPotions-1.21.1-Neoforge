@@ -1,0 +1,30 @@
+{
+  "values": {
+    "minecraft:water": {
+      "color": "#3F76E4",
+      "stats": {
+        "shulespotions:duration": 5,
+        "shulespotions:purity": 1,
+        "shulespotions:stability": 100
+      }
+    },
+    "minecraft:lava": {
+      "color": "#f87800",
+      "stats": {
+        "shulespotions:duration": 10,
+        "shulespotions:purity": 2,
+        "shulespotions:stability": 100,
+        "shulespotions:vitality":10
+      }
+    },
+    "create:honey": {
+      "color": "#f87800",
+      "stats": {
+        "shulespotions:duration": 10,
+        "shulespotions:purity": 2,
+        "shulespotions:stability": 100,
+        "shulespotions:vitality":10
+      }
+    }
+  }
+}

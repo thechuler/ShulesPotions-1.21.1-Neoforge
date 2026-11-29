@@ -1,0 +1,71 @@
+package net.shule.shulespotions;
+
+
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.client.gui.ConfigurationScreen;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.shule.shulespotions.Blocks.ModBlockEntities;
+import net.shule.shulespotions.BrewingSystem.BrewingLiquid;
+import net.shule.shulespotions.BrewingSystem.PotionLiquid;
+import net.shule.shulespotions.Fluids.ModFluidTypes;
+import net.shule.shulespotions.Blocks.Renders.BasicCauldronRender;
+
+
+@Mod(value = ShulesPotions.MODID, dist = Dist.CLIENT)
+
+@EventBusSubscriber(modid = ShulesPotions.MODID, value = Dist.CLIENT)
+public class ShulesPotionsClient {
+    public ShulesPotionsClient(ModContainer container) {
+
+        container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+    }
+
+    @SubscribeEvent
+    static void onClientSetup(FMLClientSetupEvent event) {
+
+    }
+
+
+    @SubscribeEvent
+    static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(ModBlockEntities.BASIC_CAULDRON_BE.get(), BasicCauldronRender::new);
+    }
+
+    @SubscribeEvent
+    static void onRegisterClientExtensions(RegisterClientExtensionsEvent event) {
+        event.registerFluidType(new IClientFluidTypeExtensions() {
+            @Override
+            public ResourceLocation getStillTexture() {
+                return ResourceLocation.withDefaultNamespace("block/water_still");
+            }
+
+            @Override
+            public ResourceLocation getFlowingTexture() {
+                return ResourceLocation.withDefaultNamespace("block/water_flow");
+            }
+
+            @Override
+            public int getTintColor(FluidStack stack) {
+                int defaultColor = 0x3F76E4;
+
+                int color = PotionLiquid.from(stack)
+                        .map(p -> p.properties().color())
+                        .or(() -> BrewingLiquid.from(stack).map(b -> b.properties().color()))
+                        .filter(c -> c != -1)
+                        .orElse(defaultColor);
+
+                return 0xFF000000 | color;
+            }
+        }, ModFluidTypes.BREWING_LIQUID.get(),ModFluidTypes.POTION_LIQUID.get());
+    }
+}

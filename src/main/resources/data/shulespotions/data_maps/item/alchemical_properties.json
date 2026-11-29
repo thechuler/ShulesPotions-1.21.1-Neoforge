@@ -1,0 +1,1559 @@
+{
+  "values": {
+    "minecraft:enchanted_book": {
+      "color": "#170041",
+      "stats": {
+        "shulespotions:duration": 40,
+        "shulespotions:stability": 20
+      }
+    },
+    "#minecraft:logs": {
+      "color": "#663e28",
+      "stats": {
+        "shulespotions:stability": 25
+      }
+    },
+    "#minecraft:planks": {
+      "color": "#663e28",
+      "stats": {
+        "shulespotions:stability": 15
+      }
+    },
+    "#c:cobblestones": {
+      "color": "#595959",
+      "stats": {
+        "shulespotions:duration": 10,
+        "shulespotions:stability": 10
+      },
+      "effects": {
+        "shulespotions:stone_crusher": 2
+      }
+    },
+    "#c:stones": {
+      "color": "#595959",
+      "stats": {
+        "shulespotions:duration": 10,
+        "shulespotions:stability": 10
+      },
+      "effects": {
+        "shulespotions:stone_crusher": 2
+      }
+    },
+    "#minecraft:wool": {
+      "color": "#ffffff",
+      "stats": {
+        "shulespotions:duration": 10,
+        "shulespotions:stability": -10
+      }
+    },
+    "#c:glass_blocks": {
+      "color": "#ffffff",
+      "stats": {
+        "shulespotions:duration": 10,
+        "shulespotions:stability": -20
+      }
+    },
+    "#minecraft:terracotta": {
+      "color": "#cb733d",
+      "stats": {
+        "shulespotions:duration": -10,
+        "shulespotions:stability": 10
+      }
+    },
+    "#minecraft:candles": {
+      "color": "#fde8a6",
+      "stats": {
+        "shulespotions:duration": -20,
+        "shulespotions:vitality": 3,
+        "shulespotions:stability": 10
+      }
+    },
+    "#minecraft:dirt": {
+      "color": "#5e4414",
+      "stats": {
+        "shulespotions:duration": -10,
+        "shulespotions:vitality": 1,
+        "shulespotions:flavor": -1,
+        "shulespotions:stability": 10
+      },
+      "effects": {
+        "shulespotions:fertilizer": 5
+      }
+    },
+    "#minecraft:leaves": {
+      "color": "#368b09",
+      "stats": {
+        "shulespotions:duration": -10,
+        "shulespotions:vitality": 3
+      },
+      "effects": {
+        "shulespotions:fertilizer": 10
+      }
+    },
+    "#minecraft:flowers": {
+      "color": "#368b09",
+      "stats": {
+        "shulespotions:duration": -20,
+        "shulespotions:vitality": 4
+      },
+      "effects": {
+        "shulespotions:fertilizer": 20
+      }
+    },
+    "minecraft:golden_apple": {
+      "color": "#f6fa35",
+      "stats": {
+        "shulespotions:duration": 10,
+        "shulespotions:vitality": 7,
+        "shulespotions:flavor": 5,
+        "shulespotions:stability": 30
+      },
+      "effects": {
+        "minecraft:absorption": 100
+      }
+    },
+    "minecraft:enchanted_golden_apple": {
+      "color": "#f6fa35",
+      "stats": {
+        "shulespotions:vitality": 12,
+        "shulespotions:flavor": 10,
+        "shulespotions:stability": 40
+      },
+      "effects": {
+        "minecraft:regeneration": 100,
+        "minecraft:absorption": 100
+      }
+    },
+    "minecraft:spider_eye": {
+      "color": "#431809",
+      "stats": {
+        "shulespotions:vitality": -3,
+        "shulespotions:flavor": -3,
+        "shulespotions:stability": -10
+      },
+      "effects": {
+        "minecraft:blindness": 100
+      }
+    },
+    "minecraft:fermented_spider_eye": {
+      "color": "#431809",
+      "stats": {
+        "shulespotions:vitality": -1,
+        "shulespotions:flavor": -4
+      },
+      "effects": {
+        "minecraft:poison": 100
+      }
+    },
+    "minecraft:heart_of_the_sea": {
+      "color": "#1e55d7",
+      "stats": {
+        "shulespotions:duration": 40,
+        "shulespotions:stability": 20
+      },
+      "effects": {
+        "minecraft:conduit_power": 100,
+        "minecraft:dolphins_grace": 60,
+        "minecraft:water_breathing": 30
+      }
+    },
+    "minecraft:prismarine_shard": {
+      "color": "#65cbc4",
+      "stats": {
+        "shulespotions:duration": -10,
+        "shulespotions:stability": -30
+      },
+      "effects": {
+        "minecraft:conduit_power": 40,
+        "minecraft:dolphins_grace": 20,
+        "minecraft:water_breathing": 10
+      }
+    },
+    "minecraft:prismarine_crystals": {
+      "color": "#65cbc4",
+      "stats": {
+        "shulespotions:duration": -10,
+        "shulespotions:stability": -30
+      },
+      "effects": {
+        "minecraft:conduit_power": 20,
+        "minecraft:dolphins_grace": 10,
+        "minecraft:water_breathing": 40
+      }
+    },
+    "minecraft:glow_ink_sac": {
+      "color": "#3fa068",
+      "effects": {
+        "minecraft:glowing": 25,
+        "minecraft:darkness": 25
+      }
+    },
+    "minecraft:ink_sac": {
+      "color": "#1c1430",
+      "effects": {
+        "minecraft:darkness": 20
+      }
+    },
+    "minecraft:magma_cream": {
+      "color": "#df5706",
+      "stats": {
+        "shulespotions:duration": -20,
+        "shulespotions:stability": -20
+      },
+      "effects": {
+        "minecraft:fire_resistance": 100
+      }
+    },
+    "minecraft:blaze_rod": {
+      "color": "#f0902b",
+      "stats": {
+        "shulespotions:vitality": -5
+      },
+      "effects": {
+        "minecraft:fire_resistance": 25
+      }
+    },
+    "minecraft:blaze_powder": {
+      "color": "#f0902b",
+      "stats": {
+        "shulespotions:stability": -10
+      },
+      "effects": {
+        "minecraft:fire_resistance": 25
+      }
+    },
+    "minecraft:echo_shard": {
+      "color": "#0b203c",
+      "effects": {
+        "minecraft:darkness": 35
+      }
+    },
+    "minecraft:nautilus_shell": {
+      "color": "#cbb4a6",
+      "stats": {
+        "shulespotions:duration": 30,
+        "shulespotions:stability": -25
+      },
+      "effects": {
+        "minecraft:dolphins_grace": 35,
+        "minecraft:water_breathing": 35
+      }
+    },
+    "minecraft:glowstone_dust": {
+      "color": "#fae008",
+      "effects": {
+        "minecraft:glowing": 100
+      }
+    },
+    "minecraft:glow_berries": {
+      "color": "#fff400",
+      "stats": {
+        "shulespotions:flavor": 1,
+        "shulespotions:stability": 15
+      },
+      "effects": {
+        "minecraft:glowing": 30
+      }
+    },
+    "minecraft:netherite_scrap": {
+      "color": "#2a1c1c",
+      "stats": {
+        "shulespotions:stability": -40
+      },
+      "effects": {
+        "shulespotions:stone_crusher": 100,
+        "minecraft:haste": 100
+      }
+    },
+    "minecraft:diamond": {
+      "color": "#07d2ab",
+      "stats": {
+        "shulespotions:stability": -20
+      },
+      "effects": {
+        "minecraft:haste": 100
+      }
+    },
+    "minecraft:pumpkin_pie": {
+      "color": "#e3a16a",
+      "stats": {
+        "shulespotions:flavor": 8
+      },
+      "effects": {
+        "minecraft:haste": 20
+      }
+    },
+    "minecraft:cake": {
+      "color": "#f5cfc6",
+      "stats": {
+        "shulespotions:flavor": 10
+      },
+      "effects": {
+        "minecraft:saturation": 15,
+        "minecraft:speed": 15,
+        "minecraft:regeneration": 15,
+        "minecraft:health_boost": 15,
+        "minecraft:strength": 15
+      }
+    },
+    "minecraft:apple": {
+      "color": "#fa3535",
+      "stats": {
+        "shulespotions:vitality": 2,
+        "shulespotions:flavor": 2
+      },
+      "effects": {
+        "minecraft:health_boost": 100
+      }
+    },
+    "minecraft:emerald": {
+      "color": "#3cdc10",
+      "effects": {
+        "minecraft:hero_of_the_village": 10
+      }
+    },
+    "minecraft:totem_of_undying": {
+      "color": "#eee60f",
+      "stats": {
+        "shulespotions:vitality": 5,
+        "shulespotions:stability": 30
+      },
+      "effects": {
+        "minecraft:hero_of_the_village": 100
+      }
+    },
+    "minecraft:rotten_flesh": {
+      "color": "#8c3416",
+      "stats": {
+        "shulespotions:flavor": -4
+      },
+      "effects": {
+        "minecraft:hunger": 100
+      }
+    },
+    "minecraft:red_mushroom": {
+      "color": "#be0f0f",
+      "stats": {
+        "shulespotions:vitality": 3
+      },
+      "effects": {
+        "minecraft:instant_health": 100
+      }
+    },
+    "minecraft:brown_mushroom": {
+      "color": "#bc8655",
+      "stats": {
+        "shulespotions:vitality": -3
+      },
+      "effects": {
+        "minecraft:instant_damage": 100
+      }
+    },
+    "minecraft:rabbit_foot": {
+      "color": "#e1c88d",
+      "stats": {
+        "shulespotions:stability": -20
+      },
+      "effects": {
+        "minecraft:jump_boost": 100
+      }
+    },
+    "minecraft:slime_ball": {
+      "color": "#0ca025",
+      "stats": {
+        "shulespotions:duration": 20,
+        "shulespotions:stability": -25
+      },
+      "effects": {
+        "minecraft:slowness": 25,
+        "minecraft:jump_boost": 25,
+        "shulespotions:cloning": 25
+      }
+    },
+    "minecraft:rabbit_hide": {
+      "color": "#e1c88d",
+      "effects": {
+        "minecraft:jump_boost": 25
+      }
+    },
+    "minecraft:shulker_shell": {
+      "color": "#be37c1",
+      "stats": {
+        "shulespotions:duration": -20,
+        "shulespotions:stability": 40
+      },
+      "effects": {
+        "minecraft:levitation": 100
+      }
+    },
+    "minecraft:phantom_membrane": {
+      "color": "#bac0f3",
+      "stats": {
+        "shulespotions:stability": -5
+      },
+      "effects": {
+        "minecraft:levitation": 50
+      }
+    },
+    "minecraft:chorus_fruit": {
+      "color": "#7400da",
+      "stats": {
+        "shulespotions:duration": 15,
+        "shulespotions:flavor": 3,
+        "shulespotions:stability": -10
+      },
+      "effects": {
+        "minecraft:levitation": 30,
+        "shulespotions:ender_disruption": 20
+      }
+    },
+    "minecraft:pufferfish": {
+      "color": "#23671c",
+      "stats": {
+        "shulespotions:flavor": 5,
+        "shulespotions:stability": -20
+      },
+      "effects": {
+        "minecraft:poison": 50,
+        "minecraft:nausea": 100
+      }
+    },
+    "minecraft:poisonous_potato": {
+      "color": "#23671c",
+      "stats": {
+        "shulespotions:vitality": -3,
+        "shulespotions:flavor": -5
+      },
+      "effects": {
+        "minecraft:poison": 100,
+        "minecraft:nausea": 40
+      }
+    },
+    "minecraft:warped_fungus": {
+      "color": "#1da37c",
+      "stats": {
+        "shulespotions:vitality": -3
+      },
+      "effects": {
+        "minecraft:nausea": 30,
+        "minecraft:unluck": 50
+      }
+    },
+    "minecraft:golden_carrot": {
+      "color": "#e6bf00",
+      "stats": {
+        "shulespotions:duration": 10,
+        "shulespotions:vitality": 4,
+        "shulespotions:flavor": 5,
+        "shulespotions:stability": 15
+      },
+      "effects": {
+        "minecraft:night_vision": 100
+      }
+    },
+    "minecraft:sunflower": {
+      "color": "#efff00",
+      "effects": {
+        "minecraft:night_vision": 20
+      }
+    },
+    "minecraft:glistering_melon_slice": {
+      "color": "#e9c516",
+      "stats": {
+        "shulespotions:vitality": 5,
+        "shulespotions:flavor": 5,
+        "shulespotions:stability": 30
+      },
+      "effects": {
+        "minecraft:regeneration": 100
+      }
+    },
+    "minecraft:turtle_scute": {
+      "color": "#0ca025",
+      "stats": {
+        "shulespotions:stability": 35
+      },
+      "effects": {
+        "minecraft:resistance": 100
+      }
+    },
+    "minecraft:feather": {
+      "color": "#e9dfdf",
+      "effects": {
+        "minecraft:slow_falling": 100
+      }
+    },
+    "minecraft:azure_bluet": {
+      "color": "#ecf0b2",
+      "stats": {
+        "shulespotions:stability": 10
+      },
+      "effects": {
+        "minecraft:slow_falling": 30
+      }
+    },
+    "minecraft:snowball": {
+      "color": "#e9dfdf",
+      "effects": {
+        "minecraft:slowness": 30
+      }
+    },
+    "minecraft:sugar": {
+      "color": "#eeebed",
+      "stats": {
+        "shulespotions:flavor": 2
+      },
+      "effects": {
+        "minecraft:speed": 100
+      }
+    },
+    "minecraft:cookie": {
+      "color": "#9b560d",
+      "stats": {
+        "shulespotions:flavor": 4
+      },
+      "effects": {
+        "minecraft:speed": 40
+      }
+    },
+    "minecraft:ghast_tear": {
+      "color": "#bac0f3",
+      "effects": {
+        "minecraft:strength": 100
+      }
+    },
+    "minecraft:kelp": {
+      "color": "#b7222a",
+      "effects": {
+        "minecraft:water_breathing": 20
+      }
+    },
+    "minecraft:bone": {
+      "color": "#e9dfdf",
+      "stats": {
+        "shulespotions:duration": 10,
+        "shulespotions:stability": -20
+      },
+      "effects": {
+        "minecraft:weakness": 100
+      }
+    },
+    "minecraft:crimson_fungus": {
+      "color": "#be0f0f",
+      "stats": {
+        "shulespotions:vitality": 2
+      },
+      "effects": {
+        "minecraft:weakness": 30,
+        "minecraft:unluck": 100
+      }
+    },
+    "minecraft:wither_skeleton_skull": {
+      "color": "#140a01",
+      "stats": {
+        "shulespotions:vitality": -15,
+        "shulespotions:stability": -50
+      },
+      "effects": {
+        "minecraft:wither": 10
+      }
+    },
+    "minecraft:wither_rose": {
+      "color": "#140a01",
+      "stats": {
+        "shulespotions:vitality": -2,
+        "shulespotions:stability": -15
+      },
+      "effects": {
+        "minecraft:wither": 100
+      }
+    },
+    "minecraft:melon_slice": {
+      "color": "#da1313",
+      "stats": {
+        "shulespotions:flavor": 2,
+        "shulespotions:stability": 10
+      }
+    },
+    "minecraft:sweet_berries": {
+      "color": "#930000",
+      "stats": {
+        "shulespotions:duration": 15,
+        "shulespotions:flavor": 1
+      }
+    },
+    "minecraft:carrot": {
+      "color": "#da6100",
+      "stats": {
+        "shulespotions:duration": 20,
+        "shulespotions:vitality": 2,
+        "shulespotions:flavor": 3,
+        "shulespotions:stability": 10
+      }
+    },
+    "minecraft:potato": {
+      "color": "#937237",
+      "stats": {
+        "shulespotions:flavor": 2
+      }
+    },
+    "minecraft:baked_potato": {
+      "color": "#937237",
+      "stats": {
+        "shulespotions:flavor": 5
+      }
+    },
+    "minecraft:beetroot": {
+      "color": "#937237",
+      "stats": {
+        "shulespotions:duration": 30,
+        "shulespotions:purity": -1,
+        "shulespotions:flavor": 1
+      }
+    },
+    "minecraft:dried_kelp": {
+      "color": "#23221f",
+      "stats": {
+        "shulespotions:flavor": 1,
+        "shulespotions:stability": 15
+      }
+    },
+    "minecraft:beef": {
+      "color": "#a55246",
+      "stats": {
+        "shulespotions:flavor": 2
+      }
+    },
+    "minecraft:cooked_beef": {
+      "color": "#732f1f",
+      "stats": {
+        "shulespotions:flavor": 6
+      }
+    },
+    "minecraft:porkchop": {
+      "color": "#a55246",
+      "stats": {
+        "shulespotions:flavor": 2
+      }
+    },
+    "minecraft:cooked_porkchop": {
+      "color": "#732f1f",
+      "stats": {
+        "shulespotions:flavor": 6
+      }
+    },
+    "minecraft:chicken": {
+      "color": "#a55246",
+      "stats": {
+        "shulespotions:flavor": 2
+      }
+    },
+    "minecraft:cooked_chicken": {
+      "color": "#732f1f",
+      "stats": {
+        "shulespotions:flavor": 6
+      }
+    },
+    "minecraft:mutton": {
+      "color": "#a55246",
+      "stats": {
+        "shulespotions:flavor": 2
+      }
+    },
+    "minecraft:cooked_mutton": {
+      "color": "#732f1f",
+      "stats": {
+        "shulespotions:flavor": 6
+      }
+    },
+    "minecraft:rabbit": {
+      "color": "#a55246",
+      "stats": {
+        "shulespotions:flavor": 2
+      }
+    },
+    "minecraft:cooked_rabbit": {
+      "color": "#732f1f",
+      "stats": {
+        "shulespotions:flavor": 6
+      }
+    },
+    "minecraft:cod": {
+      "color": "#a55246",
+      "stats": {
+        "shulespotions:flavor": 2
+      }
+    },
+    "minecraft:cooked_cod": {
+      "color": "#732f1f",
+      "stats": {
+        "shulespotions:flavor": 6
+      }
+    },
+    "minecraft:salmon": {
+      "color": "#a55246",
+      "stats": {
+        "shulespotions:flavor": 2
+      }
+    },
+    "minecraft:cooked_salmon": {
+      "color": "#732f1f",
+      "stats": {
+        "shulespotions:flavor": 6
+      }
+    },
+    "minecraft:tropical_fish": {
+      "color": "#732f1f",
+      "stats": {
+        "shulespotions:flavor": 3
+      }
+    },
+    "minecraft:bread": {
+      "color": "#8a5f32",
+      "stats": {
+        "shulespotions:flavor": 4
+      }
+    },
+    "minecraft:coal": {
+      "color": "#6E6E6E",
+      "effects": {
+        "shulespotions:stone_crusher": 10
+      }
+    },
+    "minecraft:charcoal": {
+      "color": "#6E6E6E",
+      "effects": {
+        "shulespotions:stone_crusher": 10
+      }
+    },
+    "minecraft:raw_iron": {
+      "color": "#e1b490",
+      "effects": {
+        "shulespotions:stone_crusher": 15
+      }
+    },
+    "minecraft:raw_copper": {
+      "color": "#ee8d3f",
+      "effects": {
+        "shulespotions:stone_crusher": 15
+      }
+    },
+    "minecraft:raw_gold": {
+      "color": "#e1cc1f",
+      "effects": {
+        "shulespotions:stone_crusher": 20
+      }
+    },
+    "minecraft:lapis_lazuli": {
+      "color": "#0736d2",
+      "stats": {
+        "shulespotions:duration": -20,
+        "shulespotions:purity": 1,
+        "shulespotions:stability": -45
+      }
+    },
+    "minecraft:quartz": {
+      "color": "#f4fffd",
+      "stats": {
+        "shulespotions:duration": -10,
+        "shulespotions:purity": 1,
+        "shulespotions:stability": -25
+      }
+    },
+    "minecraft:amethyst_shard": {
+      "color": "#b158df",
+      "stats": {
+        "shulespotions:duration": -50,
+        "shulespotions:purity": 1
+      }
+    },
+    "minecraft:flint": {
+      "color": "#2a1c1c",
+      "stats": {
+        "shulespotions:duration": 10
+      }
+    },
+    "minecraft:bone_meal": {
+      "color": "#e9dfdf",
+      "stats": {
+        "shulespotions:duration": 5,
+        "shulespotions:stability": -10
+      },
+      "effects": {
+        "shulespotions:fertilizer": 30
+      }
+    },
+    "minecraft:string": {
+      "color": "#e9dfdf",
+      "stats": {
+        "shulespotions:stability": 10
+      }
+    },
+    "minecraft:egg": {
+      "color": "#e1c88d",
+      "stats": {
+        "shulespotions:flavor": 2
+      }
+    },
+    "minecraft:leather": {
+      "color": "#e1c88d",
+      "stats": {
+        "shulespotions:stability": 25
+      }
+    },
+    "minecraft:honeycomb": {
+      "color": "#f8bc52",
+      "stats": {
+        "shulespotions:duration": -20,
+        "shulespotions:purity": 1,
+        "shulespotions:stability": 35
+      }
+    },
+    "minecraft:clay": {
+      "color": "#7e879e",
+      "stats": {
+        "shulespotions:duration": 10,
+        "shulespotions:stability": 10
+      }
+    },
+    "minecraft:nether_star": {
+      "color": "#e3e3e3",
+      "stats": {
+        "shulespotions:duration": 120,
+        "shulespotions:purity": 3,
+        "shulespotions:vitality": 20,
+        "shulespotions:stability": 70
+      }
+    },
+    "minecraft:ender_pearl": {
+      "color": "#135f50",
+      "stats": {
+        "shulespotions:stability": -10
+      },
+      "effects": {
+        "shulespotions:ender_disruption": 25
+      }
+    },
+    "minecraft:ender_eye": {
+      "color": "#135f50",
+      "stats": {
+        "shulespotions:duration": 20,
+        "shulespotions:flavor": -1,
+        "shulespotions:stability": -15
+      },
+      "effects": {
+        "shulespotions:ender_disruption": 45
+      }
+    },
+    "minecraft:popped_chorus_fruit": {
+      "color": "#be37c1",
+      "stats": {
+        "shulespotions:duration": 30,
+        "shulespotions:vitality": 5,
+        "shulespotions:flavor": 4,
+        "shulespotions:stability": -20
+      },
+      "effects": {
+        "shulespotions:ender_disruption": 35
+      }
+    },
+    "minecraft:redstone": {
+      "color": "#df0000",
+      "stats": {
+        "shulespotions:duration": 30
+      }
+    },
+    "minecraft:gunpowder": {
+      "color": "#fae008",
+      "stats": {
+        "shulespotions:duration": 35,
+        "shulespotions:purity": -1,
+        "shulespotions:stability": -15
+      }
+    },
+    "minecraft:dragon_breath": {
+      "color": "#e37edf",
+      "stats": {
+        "shulespotions:purity": 2,
+        "shulespotions:vitality": 8,
+        "shulespotions:stability": 50
+      }
+    },
+    "minecraft:cobblestone": {
+      "color": "#6E6E6E",
+      "stats": {
+        "shulespotions:stability": 5
+      }
+    },
+    "minecraft:allium": {
+      "color": "#69298a",
+      "effects": {
+        "shulespotions:instability": 40
+      }
+    },
+    "minecraft:cornflower": {
+      "color": "#5641c1",
+      "effects": {
+        "shulespotions:comeback": 45
+      }
+    },
+    "minecraft:pitcher_plant": {
+      "color": "#4c86d7",
+      "effects": {
+        "shulespotions:fly": 45
+      }
+    },
+    "minecraft:sea_pickle": {
+      "color": "#005923",
+      "effects": {
+        "shulespotions:cloning": 100
+      }
+    },
+    "minecraft:nether_wart": {
+      "color": "#b7222a",
+      "stats": {
+        "shulespotions:stability": 30
+      }
+    },
+    "minecraft:ice": {
+      "color": "#9ad1fa",
+      "effects": {
+        "shulespotions:frost_walk": 20
+      }
+    },
+    "minecraft:packed_ice": {
+      "color": "#9ad1fa",
+      "effects": {
+        "shulespotions:frost_walk": 40
+      }
+    },
+    "minecraft:blue_ice": {
+      "color": "#9ad1fa",
+      "stats": {
+        "shulespotions:stability": 35
+      },
+      "effects": {
+        "shulespotions:frost_walk": 100
+      }
+    },
+    "minecraft:creeper_head": {
+      "color": "#3fc947",
+      "stats": {
+        "shulespotions:stability": -30
+      },
+      "effects": {
+        "shulespotions:potion_migraine": 100
+      }
+    },
+    "minecraft:anvil": {
+      "color": "#4d4d4d",
+      "stats": {
+        "shulespotions:duration": 35
+      },
+      "effects": {
+        "shulespotions:craft_master": 40
+      }
+    },
+    "minecraft:chipped_anvil": {
+      "color": "#4d4d4d",
+      "effects": {
+        "shulespotions:craft_master": 25
+      }
+    },
+    "minecraft:damaged_anvil": {
+      "color": "#4d4d4d",
+      "effects": {
+        "shulespotions:craft_master": 15
+      }
+    },
+    "shulespotions:crushed_totem": {
+      "color": "#eee60f",
+      "effects": {
+        "minecraft:bad_omen": 50,
+        "minecraft:hero_of_the_village": 50
+      }
+    },
+    "shulespotions:rotten_carrot": {
+      "color": "#4a693a",
+      "stats": {
+        "shulespotions:vitality": -2,
+        "shulespotions:flavor": -3,
+        "shulespotions:stability": -20
+      },
+      "effects": {
+        "minecraft:bad_omen": 100
+      }
+    },
+    "shulespotions:onyx": {
+      "color": "#1e1e1e",
+      "stats": {
+        "shulespotions:stability": 35
+      },
+      "effects": {
+        "shulespotions:shadow_manipulation": 100
+      }
+    },
+    "shulespotions:dolphin_fin": {
+      "color": "#9ad1fa",
+      "stats": {
+        "shulespotions:duration": 30,
+        "shulespotions:flavor": 5,
+        "shulespotions:stability": -20
+      },
+      "effects": {
+        "minecraft:dolphins_grace": 100
+      }
+    },
+    "shulespotions:fermented_carrot": {
+      "color": "#da6100",
+      "stats": {
+        "shulespotions:vitality": 5,
+        "shulespotions:flavor": -4
+      },
+      "effects": {
+        "minecraft:invisibility": 100
+      }
+    },
+    "shulespotions:relic_of_instability": {
+      "color": "#ff9000",
+      "effects": {
+        "shulespotions:instability": 100
+      }
+    },
+    "shulespotions:emerald_dust": {
+      "color": "#009613",
+      "stats": {
+        "shulespotions:stability": 10
+      },
+      "effects": {
+        "minecraft:luck": 100
+      }
+    },
+    "shulespotions:iron_dust": {
+      "color": "#e6ba7e",
+      "effects": {
+        "minecraft:weakness": 40
+      }
+    },
+    "shulespotions:amethyst_dust": {
+      "color": "#da3fd5",
+      "stats": {
+        "shulespotions:flavor": -2,
+        "shulespotions:stability": -30
+      },
+      "effects": {
+        "minecraft:haste": 20,
+        "minecraft:speed": 20
+      }
+    },
+    "shulespotions:gold_dust": {
+      "color": "#eee60f",
+      "stats": {
+        "shulespotions:duration": 35,
+        "shulespotions:stability": 30
+      }
+    },
+    "shulespotions:copper_dust": {
+      "color": "#e97e52",
+      "stats": {
+        "shulespotions:stability": -40
+      },
+      "effects": {
+        "minecraft:poison": 30,
+        "minecraft:blindness": 30
+      }
+    },
+    "shulespotions:diamond_dust": {
+      "color": "#52e9e9",
+      "stats": {
+        "shulespotions:stability": -30
+      },
+      "effects": {
+        "minecraft:mining_fatigue": 30,
+        "shulespotions:stone_crusher": 50
+      }
+    },
+    "shulespotions:crushed_eye": {
+      "color": "#80170c",
+      "stats": {
+        "shulespotions:stability": -30
+      },
+      "effects": {
+        "minecraft:blindness": 40,
+        "minecraft:hunger": 40
+      }
+    },
+    "shulespotions:netherite_dust": {
+      "color": "#80170c",
+      "stats": {
+        "shulespotions:duration": 60,
+        "shulespotions:purity": 1,
+        "shulespotions:vitality": 5,
+        "shulespotions:stability": 40
+      }
+    },
+    "shulespotions:mandrake_seed": {
+      "color": "#e67229",
+      "stats": {
+        "shulespotions:vitality": 2,
+        "shulespotions:stability": -30
+      },
+      "effects": {
+        "shulespotions:fertilizer": 100
+      }
+    },
+    "shulespotions:ghast_heart": {
+      "color": "#393939",
+      "stats": {
+        "shulespotions:vitality": -5,
+        "shulespotions:stability": -50
+      },
+      "effects": {
+        "shulespotions:fly": 20,
+        "shulespotions:nether_corruption": 100
+      }
+    },
+    "shulespotions:bastion_fragment": {
+      "color": "#1e1e1e",
+      "stats": {
+        "shulespotions:stability": -10
+      },
+      "effects": {
+        "shulespotions:nether_corruption": 100
+      }
+    },
+    "shulespotions:rotten_apple": {
+      "color": "#4a693a",
+      "stats": {
+        "shulespotions:vitality": -3,
+        "shulespotions:flavor": -3,
+        "shulespotions:stability": -20
+      },
+      "effects": {
+        "minecraft:infested": 100
+      }
+    },
+    "shulespotions:rotten_melon_slice": {
+      "color": "#4a693a",
+      "stats": {
+        "shulespotions:vitality": -2,
+        "shulespotions:flavor": -2,
+        "shulespotions:stability": -20
+      },
+      "effects": {
+        "minecraft:oozing": 100
+      }
+    },
+    "shulespotions:rotten_fish": {
+      "color": "#4a693a",
+      "stats": {
+        "shulespotions:vitality": -2,
+        "shulespotions:flavor": -2,
+        "shulespotions:stability": -20
+      },
+      "effects": {
+        "minecraft:nausea": 20,
+        "minecraft:poison": 20
+      }
+    },
+    "shulespotions:allay_essence": {
+      "color": "#18caf5",
+      "stats": {
+        "shulespotions:stability": 20
+      },
+      "effects": {
+        "shulespotions:comeback": 100
+      }
+    },
+    "shulespotions:bat_ear": {
+      "color": "#373737",
+      "stats": {
+        "shulespotions:vitality": 3,
+        "shulespotions:stability": -3
+      },
+      "effects": {
+        "shulespotions:leech": 100
+      }
+    },
+    "shulespotions:fragmented_ender_pearl": {
+      "color": "#105e51",
+      "effects": {
+        "shulespotions:swap": 100
+      }
+    },
+    "shulespotions:butter": {
+      "color": "#fff880",
+      "stats": {
+        "shulespotions:flavor": 7
+      },
+      "effects": {
+        "shulespotions:butter_fingers": 100
+      }
+    },
+    "shulespotions:nitro_spores": {
+      "color": "#3fc947",
+      "stats": {
+        "shulespotions:stability": -20
+      },
+      "effects": {
+        "shulespotions:explosive_sneeze": 100
+      }
+    },
+    "shulespotions:meteorite_stone": {
+      "color": "#353759",
+      "stats": {
+        "shulespotions:stability": 20
+      },
+      "effects": {
+        "shulespotions:orbital_gravity": 100
+      }
+    },
+    "shulespotions:meteorite_stone_burned": {
+      "color": "#353759",
+      "stats": {
+        "shulespotions:stability": 20
+      },
+      "effects": {
+        "shulespotions:low_gravity": 100
+      }
+    },
+    "shulespotions:meteorite_stone_petrified": {
+      "color": "#353759",
+      "stats": {
+        "shulespotions:stability": 20
+      },
+      "effects": {
+        "shulespotions:high_gravity": 100
+      }
+    },
+    "alexsmobs:cockroach_wing": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": {
+        "color": "#412514",
+        "effects": {
+          "alexsmobs:bug_pheromones": 100
+        }
+      }
+    },
+    "alexsmobs:dropbear_claw": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": {
+        "color": "#2a2827",
+        "stats": {
+          "shulespotions:duration": 10
+        },
+        "effects": {
+          "alexsmobs:clinging": 100
+        }
+      }
+    },
+    "minecraft:pumpkin_seeds": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": {
+        "color": "#b7896d",
+        "stats": {
+          "shulespotions:duration": 5
+        },
+        "effects": {
+          "alexsmobs:fleet_footed": 100
+        }
+      }
+    },
+    "alexsmobs:bear_fur": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": {
+        "color": "#461c02",
+        "stats": {
+          "shulespotions:stability": 25
+        },
+        "effects": {
+          "alexsmobs:knockback_resistance": 100
+        }
+      }
+    },
+    "alexsmobs:mosquito_repellent_stew": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": {
+        "color": "#69130a",
+        "effects": {
+          "alexsmobs:mosquito_repellent": 100
+        }
+      }
+    },
+    "alexsmobs:mosquito_proboscis": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": {
+        "color": "#69130a",
+        "effects": {
+          "alexsmobs:mosquito_repellent": 100
+        }
+      }
+    },
+    "alexsmobs:mosquito_larva": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": {
+        "color": "#69130a",
+        "effects": {
+          "alexsmobs:mosquito_repellent": 100
+        }
+      }
+    },
+    "alexsmobs:fish_oil": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": {
+        "color": "#847929",
+        "effects": {
+          "alexsmobs:oiled": 100
+        }
+      }
+    },
+    "alexsmobs:blobfish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": {
+        "color": "#847929",
+        "effects": {
+          "alexsmobs:oiled": 100
+        }
+      }
+    },
+    "alexsmobs:large_catfish_bucket": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": {
+        "color": "#406234",
+        "effects": {
+          "alexsmobs:orcas_might": 100
+        }
+      }
+    },
+    "alexsmobs:centipede_leg": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": {
+        "color": "#406234",
+        "effects": {
+          "alexsmobs:poison_resistance": 100
+        }
+      }
+    },
+    "alexsmobs:soul_heart": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": {
+        "color": "#249fad",
+        "effects": {
+          "alexsmobs:soulsteal": 100
+        }
+      }
+    },
+    "minecraft:gold_ingot": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": {
+        "color": "#fff708",
+        "effects": {
+          "alexsmobs:sunbird_blessing": 100
+        }
+      }
+    },
+    "alexsmobs:rocky_shell": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": {
+        "color": "#2a2827",
+        "effects": {
+          "alexsmobs:earthquake": 100
+        }
+      }
+    },
+    "alexsmobs:tarantula_hawk_wing_fragment": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": {
+        "color": "#e15921",
+        "effects": {
+          "alexsmobs:debilitating_sting": 100
+        }
+      }
+    },
+    "alexsmobs:capsid": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": {
+        "color": "#684196",
+        "effects": {
+          "alexsmobs:ender_flu": 100
+        }
+      }
+    },
+    "alexsmobs:shark_tooth": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": {
+        "color": "#f8f6cc",
+        "effects": {
+          "alexsmobs:exsanguination": 100
+        }
+      }
+    },
+    "alexsmobs:unsettling_kimono": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": {
+        "color": "#821721",
+        "effects": {
+          "alexsmobs:fear": 100
+        }
+      }
+    },
+    "minecraft:iron_ingot": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "supplementaries"
+        }
+      ],
+      "value": {
+        "color": "#b6bbda",
+        "stats": {
+          "shulespotions:duration": 30
+        },
+        "effects": {
+          "supplementaries:overencumbered": 100
+        }
+      }
+    },
+    "froglins:tropical_eye": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "froglins"
+        }
+      ],
+      "value": {
+        "color": "#0d6228",
+        "stats": {
+          "shulespotions:duration": 20,
+          "shulespotions:purity": -1
+        },
+        "effects": {
+          "froglins:infection": 100
+        }
+      }
+    },
+    "froglins:raw_frogronk_meat": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "froglins"
+        }
+      ],
+      "value": {
+        "color": "#0d6228",
+        "stats": {
+          "shulespotions:duration": 40,
+          "shulespotions:flavor": 30
+        }
+      }
+    },
+    "froglins:raw_frog_meat": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "froglins"
+        }
+      ],
+      "value": {
+        "color": "#0d6228",
+        "stats": {
+          "shulespotions:duration": 10,
+          "shulespotions:purity": -1
+        },
+        "effects": {
+          "froglins:infection": 20
+        }
+      }
+    }
+  }
+}
