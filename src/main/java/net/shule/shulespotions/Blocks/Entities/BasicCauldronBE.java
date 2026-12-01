@@ -103,13 +103,13 @@ public class BasicCauldronBE extends BlockEntity {
     @Override
     protected void saveAdditional(@NotNull CompoundTag tag, @NotNull HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        this.fluidTank.writeToNBT(registries, tag);
+        tag.put("Tank", this.fluidTank.writeToNBT(registries, new CompoundTag()));
     }
 
     @Override
     protected void loadAdditional(@NotNull CompoundTag tag, @NotNull HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        this.fluidTank.readFromNBT(registries, tag);
+        this.fluidTank.readFromNBT(registries, tag.getCompound("Tank"));
     }
 
     @Override

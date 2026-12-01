@@ -93,6 +93,48 @@ public record PotionLiquid(
         }
     }
 
+    /**
+     * Applies a fractional sip of this potion relative to {@code standardDoseMb} (e.g. 5 mB out of 250 mB).
+     * Accumulates duration onto existing matching effects instead of overwriting them.
+     */
+    public void applySipTo(LivingEntity target, int sipAmountMb, int standardDoseMb) {
+        if (sipAmountMb <= 0 || standardDoseMb <= 0) {
+            return;
+        }
+        double ratio = (double) sipAmountMb / standardDoseMb;
+        int amplifier = getAmplifier();
+        int totalDurationTicks = this.properties.durationTicks();
+        int sipDurationTicks = totalDurationTicks > 0
+                ? Math.max(1, (int) Math.round(totalDurationTicks * ratio))
+                : 0;
+
+        for (Holder<MobEffect> effectHolder : this.resolvedEffects) {
+            MobEffect effect = effectHolder.value();
+            if (effect.isInstantenous()) {
+                effect.applyInstantenousEffect(target, target, target, amplifier, ratio);
+            } else if (sipDurationTicks > 0) {
+                MobEffectInstance existing = target.getEffect(effectHolder);
+                if (existing != null && existing.getAmplifier() > amplifier) {
+                    continue;
+                }
+                int newDuration = (existing != null && existing.getAmplifier() == amplifier)
+                        ? existing.getDuration() + sipDurationTicks
+                        : sipDurationTicks;
+                target.addEffect(new MobEffectInstance(effectHolder, newDuration, amplifier));
+            }
+        }
+
+        int vitality = this.properties.getStat(ModAlchemicalStats.VITALITY);
+        if (vitality != 0) {
+            float healthChange = (float) ((Mth.clamp(vitality, -100, 100) / 100.0f) * target.getMaxHealth() * ratio);
+            if (healthChange > 0) {
+                target.heal(healthChange);
+            } else if (healthChange < 0) {
+                target.hurt(target.damageSources().magic(), -healthChange);
+            }
+        }
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

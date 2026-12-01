@@ -1,22 +1,19 @@
 package net.shule.shulespotions.Items;
 
-import net.minecraft.resources.ResourceLocation;
+
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.shule.shulespotions.Items.Custom.Bottles.DrinkableBottleItem;
+import net.shule.shulespotions.Items.Custom.Spoons.SpoonItem;
+import net.shule.shulespotions.Items.Custom.Spoons.StirEffects;
 import net.shule.shulespotions.ShulesPotions;
 
-import java.util.function.Supplier;
-
-import static net.shule.shulespotions.Blocks.ModBlocks.BLOCKS;
 
 public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ShulesPotions.MODID);
@@ -38,7 +35,7 @@ public class ModItems {
 
     public static final DeferredItem<Item> EFFECT_CODEX = ITEMS.register("effect_codex", () -> new EffectCodex(new Item.Properties()));
 
-    public static final DeferredItem<Item> WOODEN_SPOON = ITEMS.register("wooden_spoon", () -> new SpoonItem(new Item.Properties().stacksTo(1), "wooden"));
+
 
     public static final DeferredItem<Item> GOLDEN_SPOON = ITEMS.register("golden_spoon", () -> new GoldenSpoon(new Item.Properties().stacksTo(1), "golden"));
 
@@ -61,6 +58,15 @@ public class ModItems {
     public static final DeferredItem<Item> RECIPE_SCROLL = ITEMS.register("recipe_scroll", () -> new RecipeScroll(new Item.Properties()));
 
 */
+
+    public static final DeferredItem<Item> SMALL_POTION_BOTTLE = ITEMS.register("small_potion_bottle", () -> new DrinkableBottleItem(new Item.Properties().stacksTo(1),250));
+    public static final DeferredItem<Item> WOODEN_SPOON = ITEMS.register("wooden_spoon", () -> new SpoonItem(
+            new Item.Properties().stacksTo(1),
+            "wooden", StirEffects::none));
+
+
+
+
     public static final DeferredItem<Item> MANDRAKE_SEED = ITEMS.register("mandrake_seed", () -> new Item(new Item.Properties().rarity(Rarity.COMMON)));
     public static final DeferredItem<Item> ALLAY_ESSENCE = ITEMS.register("allay_essence", () -> new Item(new Item.Properties().rarity(Rarity.COMMON)));
     public static final DeferredItem<Item> BAT_EAR = ITEMS.register("bat_ear", () -> new Item(new Item.Properties().rarity(Rarity.COMMON)));

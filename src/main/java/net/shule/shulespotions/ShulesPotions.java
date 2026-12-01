@@ -17,6 +17,7 @@ import net.shule.shulespotions.DataComponents.ModDataComponents;
 import net.shule.shulespotions.DataMaps.ModDataMaps;
 import net.shule.shulespotions.Fluids.ModFluidTypes;
 import net.shule.shulespotions.Fluids.ModFluids;
+import net.shule.shulespotions.Items.Custom.Bottles.AbstractBottleItem;
 import net.shule.shulespotions.Items.ModCreativeTab;
 import net.shule.shulespotions.Items.ModItems;
 import net.shule.shulespotions.Registries.ModRegistries;
@@ -53,6 +54,12 @@ public class ShulesPotions {
                 Capabilities.FluidHandler.BLOCK,
                 ModBlockEntities.BASIC_CAULDRON_BE.get(),
                 (be, side) -> be.getFluidTank()
+        );
+
+        event.registerItem(
+                Capabilities.FluidHandler.ITEM,
+                (stack, ctx) -> ((AbstractBottleItem) stack.getItem()).createFluidHandler(stack),
+                ModItems.SMALL_POTION_BOTTLE.get()
         );
     }
 

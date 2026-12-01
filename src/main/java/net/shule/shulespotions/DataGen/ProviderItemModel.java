@@ -43,7 +43,7 @@ public class ProviderItemModel extends ItemModelProvider {
         basicItem(ModItems.CRUSHED_TOTEM.get());
         basicItem(ModItems.DOLPHIN_FIN.get());
         basicItem(ModItems.FERMENTED_CARROT.get());
-
+        basicItem(ModItems.SMALL_POTION_BOTTLE.get());
 
     }
 
