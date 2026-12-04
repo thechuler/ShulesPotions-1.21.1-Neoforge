@@ -9,6 +9,7 @@ import net.minecraft.world.item.Rarity;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.shule.shulespotions.BrewingSystem.PotionLiquid;
 import net.shule.shulespotions.Items.Custom.Bottles.DrinkableBottleItem;
 import net.shule.shulespotions.Items.Custom.Spoons.SpoonItem;
 import net.shule.shulespotions.Items.Custom.Spoons.StirEffects;
@@ -59,7 +60,7 @@ public class ModItems {
 
 */
 
-    public static final DeferredItem<Item> SMALL_POTION_BOTTLE = ITEMS.register("small_potion_bottle", () -> new DrinkableBottleItem(new Item.Properties().stacksTo(1),250));
+    public static final DeferredItem<Item> SMALL_BOTTLE = ITEMS.register("small_bottle", () -> new DrinkableBottleItem(new Item.Properties().stacksTo(1), PotionLiquid.STANDARD_DOSE_MB));
     public static final DeferredItem<Item> WOODEN_SPOON = ITEMS.register("wooden_spoon", () -> new SpoonItem(
             new Item.Properties().stacksTo(1),
             "wooden", StirEffects::none));

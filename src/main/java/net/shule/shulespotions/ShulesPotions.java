@@ -59,7 +59,7 @@ public class ShulesPotions {
         event.registerItem(
                 Capabilities.FluidHandler.ITEM,
                 (stack, ctx) -> ((AbstractBottleItem) stack.getItem()).createFluidHandler(stack),
-                ModItems.SMALL_POTION_BOTTLE.get()
+                ModItems.SMALL_BOTTLE.get()
         );
     }
 

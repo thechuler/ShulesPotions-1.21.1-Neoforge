@@ -1,0 +1,22 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "shulespotions:item/small_bottle"
+  },
+
+  "overrides": [
+    {
+      "predicate": {
+        "shulespotions:fill_level": 0.001
+      },
+      "model": "shulespotions:item/small_potion_half"
+    },
+    {
+      "predicate": {
+        "shulespotions:fill_level": 0.51
+      },
+      "model": "shulespotions:item/small_potion_full"
+    }
+  ]
+
+}

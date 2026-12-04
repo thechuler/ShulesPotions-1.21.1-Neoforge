@@ -24,10 +24,9 @@ import org.jetbrains.annotations.NotNull;
 
 public class DrinkableBottleItem extends AbstractBottleItem {
 
-    public static final int STANDARD_DOSE_MB = 250;
-    public static final int SIP_AMOUNT_MB = 10;
-    private static final int MIN_SIP_INTERVAL_TICKS = 1; // FLAVOR = +100 (1.25s por 250 mB)
-    private static final int MAX_SIP_INTERVAL_TICKS = 3; // FLAVOR = -100 (3.75s por 250 mB)
+    public static final int SIP_AMOUNT_MB = 25;
+    private static final int MIN_SIP_INTERVAL_TICKS = 2;
+    private static final int MAX_SIP_INTERVAL_TICKS = 8; 
     private static final int HUD_BAR_SEGMENTS = 10;
 
     public DrinkableBottleItem(Properties properties, int capacity) {
@@ -39,7 +38,7 @@ public class DrinkableBottleItem extends AbstractBottleItem {
                 .map(p -> p.properties().getStat(ModAlchemicalStats.FLAVOR))
                 .orElse(0);
         int clamped = Mth.clamp(flavor, -100, 100);
-        float t = (100 - clamped) / 200.0f; // 0.0 (+100 mejor sabor) -> 1.0 (-100 peor sabor)
+        float t = (100 - clamped) / 200.0f;
         return Math.max(1, Math.round(Mth.lerp(t, MIN_SIP_INTERVAL_TICKS, MAX_SIP_INTERVAL_TICKS)));
     }
 
@@ -67,17 +66,25 @@ public class DrinkableBottleItem extends AbstractBottleItem {
         IFluidHandlerItem tank = stack.getCapability(Capabilities.FluidHandler.ITEM);
         if (tank == null) return;
 
+
+        int beforeAmount = getFluidAmount(stack);
         FluidStack drained = tank.drain(SIP_AMOUNT_MB, IFluidHandler.FluidAction.EXECUTE);
         if (drained.isEmpty()) {
             entity.stopUsingItem();
             return;
         }
 
-        PotionLiquid.from(drained).ifPresent(liquid ->
-                liquid.applySipTo(entity, drained.getAmount(), STANDARD_DOSE_MB)
-        );
-
         int remaining = getFluidAmount(stack);
+        boolean completedDose = Math.ceilDiv(beforeAmount, PotionLiquid.STANDARD_DOSE_MB)
+                != Math.ceilDiv(remaining, PotionLiquid.STANDARD_DOSE_MB);
+
+        PotionLiquid.from(drained).ifPresent(liquid -> {
+            liquid.applySipTo(entity, drained.getAmount(), PotionLiquid.STANDARD_DOSE_MB);
+            if (completedDose) {
+                onDoseCompleted(level, entity, stack, liquid);
+            }
+        });
+
         int sipIndex = (usedTicks + 1) / sipInterval;
 
         if (entity instanceof Player player) {
@@ -88,7 +95,7 @@ public class DrinkableBottleItem extends AbstractBottleItem {
             level.playSound(null, entity.getX(), entity.getY(), entity.getZ(),
                     SoundEvents.GENERIC_DRINK, entity.getSoundSource(), 0.5F, 1.35F);
             entity.stopUsingItem();
-        } else if (sipIndex % 2 == 1) {
+        } else if (sipInterval >= 4 || sipIndex % 2 == 1) {
             float fillRatio = (float) remaining / getCapacity();
             float pitch = Mth.lerp(1.0F - fillRatio, 0.85F, 1.30F) + (level.random.nextFloat() - 0.5F) * 0.08F;
             level.playSound(null, entity.getX(), entity.getY(), entity.getZ(),
@@ -135,5 +142,10 @@ public class DrinkableBottleItem extends AbstractBottleItem {
     public int getUseDuration(@NotNull ItemStack stack, @NotNull LivingEntity entity) {
         int maxSips = (int) Math.ceil((double) getCapacity() / SIP_AMOUNT_MB);
         return Math.max(1, maxSips * getSipIntervalTicks(stack));
+    }
+
+
+    protected void onDoseCompleted(Level level, LivingEntity entity, ItemStack stack, PotionLiquid potion) {
+        potion.applyInstantEffectsTo(entity);
     }
 }

@@ -14,7 +14,7 @@
         "shulespotions:duration": 10,
         "shulespotions:purity": 2,
         "shulespotions:stability": 100,
-        "shulespotions:vitality":10
+        "shulespotions:harmony":10
       }
     },
     "create:honey": {
@@ -23,7 +23,7 @@
         "shulespotions:duration": 10,
         "shulespotions:purity": 2,
         "shulespotions:stability": 100,
-        "shulespotions:vitality":10
+        "shulespotions:harmony":10
       }
     }
   }

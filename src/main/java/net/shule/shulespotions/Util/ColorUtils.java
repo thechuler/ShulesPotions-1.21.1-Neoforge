@@ -107,4 +107,15 @@ public class ColorUtils {
 
         return Color.HSBtoRGB(h, s, v) & 0xFFFFFF;
     }
+
+    public static int ensureMinBrightness(int color, float minBrightness) {
+        int r = (color >> 16) & 0xFF;
+        int g = (color >> 8) & 0xFF;
+        int b = color & 0xFF;
+        float[] hsb = Color.RGBtoHSB(r, g, b, null);
+        if (hsb[2] >= minBrightness) {
+            return color & 0xFFFFFF;
+        }
+        return Color.HSBtoRGB(hsb[0], hsb[1], minBrightness) & 0xFFFFFF;
+    }
 }

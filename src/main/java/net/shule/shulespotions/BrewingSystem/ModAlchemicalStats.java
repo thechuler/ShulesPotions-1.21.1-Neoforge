@@ -15,8 +15,8 @@ public class ModAlchemicalStats {
             ALCHEMICAL_STATS.register("duration", () -> new AlchemicalStat(0, 36000, 0));
     public static final DeferredHolder<AlchemicalStat, AlchemicalStat> PURITY =
             ALCHEMICAL_STATS.register("purity", () -> new AlchemicalStat(0, 100, 0));
-    public static final DeferredHolder<AlchemicalStat, AlchemicalStat> VITALITY =
-            ALCHEMICAL_STATS.register("vitality", () -> new AlchemicalStat(-100, 100, 0));
+    public static final DeferredHolder<AlchemicalStat, AlchemicalStat> HARMONY =
+            ALCHEMICAL_STATS.register("harmony", () -> new AlchemicalStat(0, 100, 0));
     public static final DeferredHolder<AlchemicalStat, AlchemicalStat> FLAVOR =
             ALCHEMICAL_STATS.register("flavor", () -> new AlchemicalStat(-100, 100, 0));
     public static final DeferredHolder<AlchemicalStat, AlchemicalStat> STABILITY =

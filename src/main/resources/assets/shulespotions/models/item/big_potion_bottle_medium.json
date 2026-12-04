@@ -1,7 +1,0 @@
-{
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "shulespotions:item/big_potion_bottle",
-    "layer1": "shulespotions:item/big_potion_bottle_overlay_medium"
-  }
-}

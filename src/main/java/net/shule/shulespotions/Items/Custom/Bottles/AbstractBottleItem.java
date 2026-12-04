@@ -63,6 +63,13 @@ public abstract class AbstractBottleItem extends Item {
     }
 
     @Override
+    public @NotNull Component getName(@NotNull ItemStack stack) {
+        return getPotionLiquid(stack)
+                .flatMap(PotionLiquid::name)
+                .orElseGet(() -> super.getName(stack));
+    }
+
+    @Override
     public boolean isBarVisible(@NotNull ItemStack stack) {
         return getFluidAmount(stack) > 0;
     }

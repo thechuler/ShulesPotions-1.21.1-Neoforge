@@ -97,7 +97,8 @@ public record BrewingLiquid(
             }
         }
 
-        return new PotionLiquid(this.properties, result, this.actions);
+        PotionLiquid potion = new PotionLiquid(this.properties, result, this.actions);
+        return potion.withName(PotionNameGenerator.generate(potion, random));
     }
 
     public static Optional<BrewingLiquid> from(ItemStack stack) {

@@ -1,0 +1,32 @@
+{
+  "values": {
+    "shulespotions:stability": [
+      {
+        "max": 30,
+        "entries": ["volatile", "unstable"]
+      }
+    ],
+    "shulespotions:purity": [
+      {
+        "min": 3,
+        "entries": ["pure", "concentrated"]
+      }
+    ],
+    "shulespotions:flavor": [
+      {
+        "min": 40,
+        "entries": ["sweet", "aromatic", "tasty", "delicious", "exquisite", "succulent", "yummy"]
+      },
+      {
+        "max": -40,
+        "entries": ["bitter", "acrid", "awful", "disgusting", "gross", "nasty", "revolting"]
+      }
+    ],
+    "shulespotions:harmony": [
+      {
+        "min": 70,
+        "entries": ["harmonic", "sublime"]
+      }
+    ]
+  }
+}

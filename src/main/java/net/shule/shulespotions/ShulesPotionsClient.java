@@ -1,6 +1,7 @@
 package net.shule.shulespotions;
 
 
+import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -9,6 +10,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
@@ -19,6 +21,8 @@ import net.shule.shulespotions.BrewingSystem.BrewingLiquid;
 import net.shule.shulespotions.BrewingSystem.PotionLiquid;
 import net.shule.shulespotions.Fluids.ModFluidTypes;
 import net.shule.shulespotions.Blocks.Renders.BasicCauldronRender;
+import net.shule.shulespotions.Items.Custom.Bottles.AbstractBottleItem;
+import net.shule.shulespotions.Items.ModItems;
 
 
 @Mod(value = ShulesPotions.MODID, dist = Dist.CLIENT)
@@ -32,7 +36,18 @@ public class ShulesPotionsClient {
 
     @SubscribeEvent
     static void onClientSetup(FMLClientSetupEvent event) {
-
+        event.enqueueWork(() -> {
+            ItemProperties.register(
+                    ModItems.SMALL_BOTTLE.get(),
+                    ResourceLocation.fromNamespaceAndPath(ShulesPotions.MODID, "fill_level"),
+                    (stack, level, entity, seed) -> {
+                        if (stack.getItem() instanceof AbstractBottleItem bottle && bottle.getCapacity() > 0) {
+                            return (float) bottle.getFluidAmount(stack) / bottle.getCapacity();
+                        }
+                        return 0.0F;
+                    }
+            );
+        });
     }
 
 
@@ -46,7 +61,7 @@ public class ShulesPotionsClient {
         event.registerFluidType(new IClientFluidTypeExtensions() {
             @Override
             public ResourceLocation getStillTexture() {
-                return ResourceLocation.withDefaultNamespace("block/water_still");
+                return ResourceLocation.fromNamespaceAndPath(ShulesPotions.MODID,"block/brewing_liquid");
             }
 
             @Override
@@ -68,4 +83,29 @@ public class ShulesPotionsClient {
             }
         }, ModFluidTypes.BREWING_LIQUID.get(),ModFluidTypes.POTION_LIQUID.get());
     }
+
+
+
+    @SubscribeEvent
+    public static void onRegisterItemColors(RegisterColorHandlersEvent.Item event){
+        event.register((itemStack, i) ->
+        {
+
+                if (i==0 && itemStack.getItem() instanceof AbstractBottleItem bottleItem) {
+                    if (bottleItem.getFluidAmount(itemStack) > 0) {
+                        return 0xFF000000 | bottleItem.getPotionColor(itemStack);
+                    }
+                }
+            return -1;
+
+        },
+                ModItems.SMALL_BOTTLE.get()
+
+        );
+
+
+    }
+
+
+
 }

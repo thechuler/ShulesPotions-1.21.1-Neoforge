@@ -1,0 +1,12 @@
+{
+  "values": {
+    "minecraft:speed": ["gale", "lightning"],
+    "minecraft:strength": ["titan", "fury"],
+    "minecraft:regeneration": ["phoenix", "sap"],
+    "minecraft:invisibility": ["veil", "shadow"],
+    "minecraft:fire_resistance": ["ember", "hearth"],
+    "minecraft:poison": ["viper", "blight"],
+    "minecraft:wither": ["decay", "abyss"],
+    "minecraft:night_vision": ["owl", "dusk"]
+  }
+}

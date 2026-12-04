@@ -5,10 +5,10 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.util.Mth;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
@@ -29,41 +29,43 @@ import java.util.Optional;
 public record PotionLiquid(
         AlchemicalProperties properties,
         List<Holder<MobEffect>> resolvedEffects,
-        List<CauldronAction> actions
+        List<CauldronAction> actions,
+        Optional<Component> name
 ) {
 
-    public static final PotionLiquid EMPTY = new PotionLiquid(AlchemicalProperties.EMPTY, List.of(), List.of());
+    public static final int STANDARD_DOSE_MB = 250;
+    public static final PotionLiquid EMPTY = new PotionLiquid(AlchemicalProperties.EMPTY, List.of(), List.of(), Optional.empty());
 
     public PotionLiquid {
         properties = properties != null ? properties : AlchemicalProperties.EMPTY;
         resolvedEffects = resolvedEffects != null ? List.copyOf(resolvedEffects) : List.of();
         actions = actions != null ? List.copyOf(actions) : List.of();
+        name = name != null ? name : Optional.empty();
     }
 
     public PotionLiquid(AlchemicalProperties properties, List<Holder<MobEffect>> resolvedEffects) {
-        this(properties, resolvedEffects, List.of());
+        this(properties, resolvedEffects, List.of(), Optional.empty());
+    }
+
+    public PotionLiquid(AlchemicalProperties properties, List<Holder<MobEffect>> resolvedEffects, List<CauldronAction> actions) {
+        this(properties, resolvedEffects, actions, Optional.empty());
+    }
+
+    public PotionLiquid withName(@Nullable Component name) {
+        return new PotionLiquid(this.properties, this.resolvedEffects, this.actions, Optional.ofNullable(name));
     }
 
     public int getAmplifier() {
         return Math.max(0, this.properties.getStat(ModAlchemicalStats.PURITY) - 1);
     }
 
-    /**
-     * Calculates drink duration in ticks based on {@link ModAlchemicalStats#FLAVOR} (-100 to 100).
-     * Positive flavor makes the potion faster to drink; negative flavor slows it down.
-     */
-    public int getDrinkDuration(int baseDurationTicks) {
-        int flavor = this.properties.getStat(ModAlchemicalStats.FLAVOR);
-        float modifier = 1.0f - (flavor / 100.0f) * 0.5f;
-        return Math.max(4, Math.round(baseDurationTicks * modifier));
-    }
 
     public void applyTo(LivingEntity target) {
         applyTo(target, target, target, false);
     }
 
     /**
-     * Applies resolved effects and {@link ModAlchemicalStats#VITALITY} (heal or magic damage) to {@code target}.
+     * Applies resolved effects to {@code target}.
      * When {@code onlyIfAbsent} is true, non-instant effects are skipped if the target already has them.
      */
     public void applyTo(LivingEntity target, @Nullable Entity source, @Nullable Entity indirectSource, boolean onlyIfAbsent) {
@@ -78,17 +80,6 @@ public record PotionLiquid(
                 if (!onlyIfAbsent || !target.hasEffect(effectHolder)) {
                     target.addEffect(new MobEffectInstance(effectHolder, durationTicks, amplifier));
                 }
-            }
-        }
-
-        int vitality = this.properties.getStat(ModAlchemicalStats.VITALITY);
-        if (vitality != 0) {
-            float healthChange = (Mth.clamp(vitality, -100, 100) / 100.0f) * target.getMaxHealth();
-            if (healthChange > 0) {
-                target.heal(healthChange);
-            } else {
-                DamageSource damageSource = target.damageSources().magic();
-                target.hurt(damageSource, -healthChange);
             }
         }
     }
@@ -109,10 +100,10 @@ public record PotionLiquid(
                 : 0;
 
         for (Holder<MobEffect> effectHolder : this.resolvedEffects) {
-            MobEffect effect = effectHolder.value();
-            if (effect.isInstantenous()) {
-                effect.applyInstantenousEffect(target, target, target, amplifier, ratio);
-            } else if (sipDurationTicks > 0) {
+            if (effectHolder.value().isInstantenous()) {
+                continue;
+            }
+            if (sipDurationTicks > 0) {
                 MobEffectInstance existing = target.getEffect(effectHolder);
                 if (existing != null && existing.getAmplifier() > amplifier) {
                     continue;
@@ -123,14 +114,21 @@ public record PotionLiquid(
                 target.addEffect(new MobEffectInstance(effectHolder, newDuration, amplifier));
             }
         }
+    }
 
-        int vitality = this.properties.getStat(ModAlchemicalStats.VITALITY);
-        if (vitality != 0) {
-            float healthChange = (float) ((Mth.clamp(vitality, -100, 100) / 100.0f) * target.getMaxHealth() * ratio);
-            if (healthChange > 0) {
-                target.heal(healthChange);
-            } else if (healthChange < 0) {
-                target.hurt(target.damageSources().magic(), -healthChange);
+    public void applyInstantEffectsTo(LivingEntity target) {
+        applyInstantEffectsTo(target, target, target);
+    }
+
+    /**
+     * Applies only instantaneous {@link MobEffect}s at full strength (1.0) to {@code target}.
+     */
+    public void applyInstantEffectsTo(LivingEntity target, @Nullable Entity source, @Nullable Entity indirectSource) {
+        int amplifier = getAmplifier();
+        for (Holder<MobEffect> effectHolder : this.resolvedEffects) {
+            MobEffect effect = effectHolder.value();
+            if (effect.isInstantenous()) {
+                effect.applyInstantenousEffect(source, indirectSource, target, amplifier, 1.0);
             }
         }
     }
@@ -165,7 +163,10 @@ public record PotionLiquid(
                             .forGetter(PotionLiquid::resolvedEffects),
                     CauldronAction.CODEC.listOf()
                             .optionalFieldOf("actions", List.of())
-                            .forGetter(PotionLiquid::actions)
+                            .forGetter(PotionLiquid::actions),
+                    ComponentSerialization.CODEC
+                            .optionalFieldOf("name")
+                            .forGetter(PotionLiquid::name)
             ).apply(instance, PotionLiquid::new)
     );
 

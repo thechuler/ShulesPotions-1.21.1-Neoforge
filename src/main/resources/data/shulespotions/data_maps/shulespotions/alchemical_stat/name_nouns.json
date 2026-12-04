@@ -1,0 +1,19 @@
+{
+  "values": {
+    "shulespotions:harmony": [
+      {
+        "max": 39,
+        "entries": ["brew", "tonic", "draught"]
+      },
+      {
+        "min": 40,
+        "max": 79,
+        "entries": ["elixir", "distillate"]
+      },
+      {
+        "min": 80,
+        "entries": ["essence", "ichor"]
+      }
+    ]
+  }
+}
