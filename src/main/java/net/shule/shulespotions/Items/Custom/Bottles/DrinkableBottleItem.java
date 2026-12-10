@@ -1,8 +1,5 @@
 package net.shule.shulespotions.Items.Custom.Bottles;
 
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
@@ -26,8 +23,7 @@ public class DrinkableBottleItem extends AbstractBottleItem {
 
     public static final int SIP_AMOUNT_MB = 25;
     private static final int MIN_SIP_INTERVAL_TICKS = 2;
-    private static final int MAX_SIP_INTERVAL_TICKS = 8; 
-    private static final int HUD_BAR_SEGMENTS = 10;
+    private static final int MAX_SIP_INTERVAL_TICKS = 8;
 
     public DrinkableBottleItem(Properties properties, int capacity) {
         super(properties, capacity);
@@ -61,8 +57,6 @@ public class DrinkableBottleItem extends AbstractBottleItem {
             return;
         }
 
-        int color = getPotionColor(stack);
-
         IFluidHandlerItem tank = stack.getCapability(Capabilities.FluidHandler.ITEM);
         if (tank == null) return;
 
@@ -87,10 +81,6 @@ public class DrinkableBottleItem extends AbstractBottleItem {
 
         int sipIndex = (usedTicks + 1) / sipInterval;
 
-        if (entity instanceof Player player) {
-            player.displayClientMessage(buildHudBar(remaining, getCapacity(), color), true);
-        }
-
         if (remaining <= 0) {
             level.playSound(null, entity.getX(), entity.getY(), entity.getZ(),
                     SoundEvents.GENERIC_DRINK, entity.getSoundSource(), 0.5F, 1.35F);
@@ -101,21 +91,6 @@ public class DrinkableBottleItem extends AbstractBottleItem {
             level.playSound(null, entity.getX(), entity.getY(), entity.getZ(),
                     SoundEvents.GENERIC_DRINK, entity.getSoundSource(), 0.45F, pitch);
         }
-    }
-
-    private Component buildHudBar(int current, int max, int color) {
-        int filled = Mth.clamp(Math.round((float) HUD_BAR_SEGMENTS * current / max), 0, HUD_BAR_SEGMENTS);
-        int empty = HUD_BAR_SEGMENTS - filled;
-
-        MutableComponent bar = Component.empty();
-        if (filled > 0) {
-            bar.append(Component.literal("O".repeat(filled)).withStyle(s -> s.withColor(color)));
-        }
-        if (empty > 0) {
-            bar.append(Component.literal("X".repeat(empty)).withStyle(ChatFormatting.DARK_GRAY));
-        }
-        bar.append(Component.literal(" " + current + " / " + max + " mB").withStyle(ChatFormatting.WHITE));
-        return bar;
     }
 
     @Override
