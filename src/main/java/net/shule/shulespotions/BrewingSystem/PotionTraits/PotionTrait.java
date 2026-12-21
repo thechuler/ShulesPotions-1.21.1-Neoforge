@@ -18,9 +18,7 @@ public interface PotionTrait {
     Category category();
 
     default int maxLevel() { return 1; }
-    default int harmonyCost() { return 30; }
 
-    
     default boolean canApplyTo(BrewingLiquid liquid, CauldronContext ctx) { return true; }
 
     default boolean isCompatibleWith(Holder<PotionTrait> other) { return true; }

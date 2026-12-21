@@ -22,8 +22,9 @@ import org.jetbrains.annotations.NotNull;
 public class DrinkableBottleItem extends AbstractBottleItem {
 
     public static final int SIP_AMOUNT_MB = 25;
-    private static final int MIN_SIP_INTERVAL_TICKS = 2;
-    private static final int MAX_SIP_INTERVAL_TICKS = 8;
+    private static final int MIN_SIP_INTERVAL_TICKS = 1;
+    private static final int NEUTRAL_SIP_INTERVAL_TICKS = 4;
+    private static final int MAX_SIP_INTERVAL_TICKS = 14;
 
     public DrinkableBottleItem(Properties properties, int capacity) {
         super(properties, capacity);
@@ -34,8 +35,10 @@ public class DrinkableBottleItem extends AbstractBottleItem {
                 .map(p -> p.properties().getStat(ModAlchemicalStats.FLAVOR))
                 .orElse(0);
         int clamped = Mth.clamp(flavor, -100, 100);
-        float t = (100 - clamped) / 200.0f;
-        return Math.max(1, Math.round(Mth.lerp(t, MIN_SIP_INTERVAL_TICKS, MAX_SIP_INTERVAL_TICKS)));
+        float interval = clamped >= 0
+                ? Mth.lerp(clamped / 100.0f, NEUTRAL_SIP_INTERVAL_TICKS, MIN_SIP_INTERVAL_TICKS)
+                : Mth.lerp(-clamped / 100.0f, NEUTRAL_SIP_INTERVAL_TICKS, MAX_SIP_INTERVAL_TICKS);
+        return Math.max(1, Math.round(interval));
     }
 
     @Override

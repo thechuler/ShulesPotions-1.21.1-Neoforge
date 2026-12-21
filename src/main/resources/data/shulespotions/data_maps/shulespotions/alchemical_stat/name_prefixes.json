@@ -21,12 +21,6 @@
         "max": -40,
         "entries": ["bitter", "acrid", "awful", "disgusting", "gross", "nasty", "revolting"]
       }
-    ],
-    "shulespotions:harmony": [
-      {
-        "min": 70,
-        "entries": ["harmonic", "sublime"]
-      }
     ]
   }
 }

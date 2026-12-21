@@ -33,10 +33,7 @@ public class ModItems {
     public static final DeferredItem<Item> THROWABLE_POTION_BOTTLE = ITEMS.register("throwable_potion_bottle",
             () -> new ThrowablePotionBottleItem(new Item.Properties().stacksTo(1), 0, 250));
 
-
     public static final DeferredItem<Item> EFFECT_CODEX = ITEMS.register("effect_codex", () -> new EffectCodex(new Item.Properties()));
-
-
 
     public static final DeferredItem<Item> GOLDEN_SPOON = ITEMS.register("golden_spoon", () -> new GoldenSpoon(new Item.Properties().stacksTo(1), "golden"));
 
@@ -52,15 +49,14 @@ public class ModItems {
 
     public static final DeferredItem<Item> ENDER_SPOON = ITEMS.register("ender_spoon", () -> new EnderSpoon(new Item.Properties().stacksTo(1), "ender"));
 
-
     public static final DeferredItem<Item> PESTLE = ITEMS.register("pestle", () -> new Pestle(new Item.Properties()));
-
 
     public static final DeferredItem<Item> RECIPE_SCROLL = ITEMS.register("recipe_scroll", () -> new RecipeScroll(new Item.Properties()));
 
 */
 
     public static final DeferredItem<Item> SMALL_BOTTLE = ITEMS.register("small_bottle", () -> new DrinkableBottleItem(new Item.Properties().stacksTo(1), PotionLiquid.STANDARD_DOSE_MB));
+
     public static final DeferredItem<Item> WOODEN_SPOON = ITEMS.register("wooden_spoon", () -> new SpoonItem(
             new Item.Properties().stacksTo(1),
             "wooden", StirEffects::none));
@@ -136,8 +132,6 @@ public class ModItems {
 
 
     public static final DeferredItem<Item> GHAST_HEART = ITEMS.register("ghast_heart", () -> new Item(new Item.Properties().rarity(Rarity.EPIC)));
-
-    public static final DeferredItem<Item> RELIC_OF_INSTABILITY = ITEMS.register("relic_of_instability", () -> new Item(new Item.Properties().rarity(Rarity.EPIC)));
 
     public static final DeferredItem<Item> EMERALD_DUST = ITEMS.register("emerald_dust", () -> new Item(new Item.Properties()));
 

@@ -64,7 +64,6 @@
       "color": "#fde8a6",
       "stats": {
         "shulespotions:duration": -20,
-        "shulespotions:harmony": 3,
         "shulespotions:stability": 10
       }
     },
@@ -72,7 +71,6 @@
       "color": "#5e4414",
       "stats": {
         "shulespotions:duration": -10,
-        "shulespotions:harmony": 1,
         "shulespotions:flavor": -1,
         "shulespotions:stability": 10
       },
@@ -83,8 +81,7 @@
     "#minecraft:leaves": {
       "color": "#368b09",
       "stats": {
-        "shulespotions:duration": -10,
-        "shulespotions:harmony": 3
+        "shulespotions:duration": -10
       },
       "effects": {
         "shulespotions:fertilizer": 10
@@ -93,8 +90,7 @@
     "#minecraft:flowers": {
       "color": "#368b09",
       "stats": {
-        "shulespotions:duration": -20,
-        "shulespotions:harmony": 4
+        "shulespotions:duration": -20
       },
       "effects": {
         "shulespotions:fertilizer": 20
@@ -104,7 +100,6 @@
       "color": "#f6fa35",
       "stats": {
         "shulespotions:duration": 10,
-        "shulespotions:harmony": 7,
         "shulespotions:flavor": 40,
         "shulespotions:stability": 30
       },
@@ -115,7 +110,6 @@
     "minecraft:enchanted_golden_apple": {
       "color": "#f6fa35",
       "stats": {
-        "shulespotions:harmony": 12,
         "shulespotions:flavor": 10,
         "shulespotions:stability": 40
       },
@@ -127,7 +121,6 @@
     "minecraft:spider_eye": {
       "color": "#431809",
       "stats": {
-        "shulespotions:harmony": -3,
         "shulespotions:flavor": -3,
         "shulespotions:stability": -10
       },
@@ -138,7 +131,6 @@
     "minecraft:fermented_spider_eye": {
       "color": "#431809",
       "stats": {
-        "shulespotions:harmony": -1,
         "shulespotions:flavor": -4
       },
       "effects": {
@@ -206,9 +198,6 @@
     },
     "minecraft:blaze_rod": {
       "color": "#f0902b",
-      "stats": {
-        "shulespotions:harmony": -5
-      },
       "effects": {
         "minecraft:fire_resistance": 25
       }
@@ -299,7 +288,6 @@
     "minecraft:apple": {
       "color": "#fa3535",
       "stats": {
-        "shulespotions:harmony": 2,
         "shulespotions:flavor": 2
       },
       "effects": {
@@ -315,7 +303,6 @@
     "minecraft:totem_of_undying": {
       "color": "#eee60f",
       "stats": {
-        "shulespotions:harmony": 5,
         "shulespotions:stability": 30
       },
       "effects": {
@@ -333,18 +320,12 @@
     },
     "minecraft:red_mushroom": {
       "color": "#be0f0f",
-      "stats": {
-        "shulespotions:harmony": 3
-      },
       "effects": {
         "minecraft:instant_health": 100
       }
     },
     "minecraft:brown_mushroom": {
       "color": "#bc8655",
-      "stats": {
-        "shulespotions:harmony": -3
-      },
       "effects": {
         "minecraft:instant_damage": 100
       }
@@ -421,7 +402,6 @@
     "minecraft:poisonous_potato": {
       "color": "#23671c",
       "stats": {
-        "shulespotions:harmony": -3,
         "shulespotions:flavor": -5
       },
       "effects": {
@@ -431,9 +411,6 @@
     },
     "minecraft:warped_fungus": {
       "color": "#1da37c",
-      "stats": {
-        "shulespotions:harmony": -3
-      },
       "effects": {
         "minecraft:nausea": 30,
         "minecraft:unluck": 50
@@ -443,7 +420,6 @@
       "color": "#e6bf00",
       "stats": {
         "shulespotions:duration": 10,
-        "shulespotions:harmony": 4,
         "shulespotions:flavor": 5,
         "shulespotions:stability": 15
       },
@@ -460,7 +436,6 @@
     "minecraft:glistering_melon_slice": {
       "color": "#e9c516",
       "stats": {
-        "shulespotions:harmony": 5,
         "shulespotions:flavor": 5,
         "shulespotions:stability": 30
       },
@@ -540,9 +515,6 @@
     },
     "minecraft:crimson_fungus": {
       "color": "#be0f0f",
-      "stats": {
-        "shulespotions:harmony": 2
-      },
       "effects": {
         "minecraft:weakness": 30,
         "minecraft:unluck": 100
@@ -551,7 +523,6 @@
     "minecraft:wither_skeleton_skull": {
       "color": "#140a01",
       "stats": {
-        "shulespotions:harmony": -15,
         "shulespotions:stability": -50
       },
       "effects": {
@@ -561,7 +532,6 @@
     "minecraft:wither_rose": {
       "color": "#140a01",
       "stats": {
-        "shulespotions:harmony": -2,
         "shulespotions:stability": -15
       },
       "effects": {
@@ -586,7 +556,6 @@
       "color": "#da6100",
       "stats": {
         "shulespotions:duration": 20,
-        "shulespotions:harmony": 2,
         "shulespotions:flavor": 3,
         "shulespotions:stability": 10
       }
@@ -821,7 +790,6 @@
       "stats": {
         "shulespotions:duration": 120,
         "shulespotions:purity": 3,
-        "shulespotions:harmony": 20,
         "shulespotions:stability": 70
       }
     },
@@ -849,7 +817,6 @@
       "color": "#be37c1",
       "stats": {
         "shulespotions:duration": 30,
-        "shulespotions:harmony": 5,
         "shulespotions:flavor": 4,
         "shulespotions:stability": -20
       },
@@ -875,7 +842,6 @@
       "color": "#e37edf",
       "stats": {
         "shulespotions:purity": 2,
-        "shulespotions:harmony": 8,
         "shulespotions:stability": 50
       }
     },
@@ -976,7 +942,6 @@
     "shulespotions:rotten_carrot": {
       "color": "#4a693a",
       "stats": {
-        "shulespotions:harmony": -2,
         "shulespotions:flavor": -40,
         "shulespotions:stability": -20
       },
@@ -1007,7 +972,6 @@
     "shulespotions:fermented_carrot": {
       "color": "#da6100",
       "stats": {
-        "shulespotions:harmony": 5,
         "shulespotions:flavor": -4
       },
       "effects": {
@@ -1088,14 +1052,12 @@
       "stats": {
         "shulespotions:duration": 60,
         "shulespotions:purity": 1,
-        "shulespotions:harmony": 5,
         "shulespotions:stability": 40
       }
     },
     "shulespotions:mandrake_seed": {
       "color": "#e67229",
       "stats": {
-        "shulespotions:harmony": 2,
         "shulespotions:stability": -30
       },
       "effects": {
@@ -1105,7 +1067,6 @@
     "shulespotions:ghast_heart": {
       "color": "#393939",
       "stats": {
-        "shulespotions:harmony": -5,
         "shulespotions:stability": -50
       },
       "effects": {
@@ -1125,7 +1086,6 @@
     "shulespotions:rotten_apple": {
       "color": "#4a693a",
       "stats": {
-        "shulespotions:harmony": -3,
         "shulespotions:flavor": -3,
         "shulespotions:stability": -20
       },
@@ -1136,7 +1096,6 @@
     "shulespotions:rotten_melon_slice": {
       "color": "#4a693a",
       "stats": {
-        "shulespotions:harmony": -2,
         "shulespotions:flavor": -2,
         "shulespotions:stability": -20
       },
@@ -1147,7 +1106,6 @@
     "shulespotions:rotten_fish": {
       "color": "#4a693a",
       "stats": {
-        "shulespotions:harmony": -2,
         "shulespotions:flavor": -2,
         "shulespotions:stability": -20
       },
@@ -1168,7 +1126,6 @@
     "shulespotions:bat_ear": {
       "color": "#373737",
       "stats": {
-        "shulespotions:harmony": 3,
         "shulespotions:stability": -3
       },
       "effects": {

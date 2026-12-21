@@ -10,6 +10,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
@@ -22,9 +23,11 @@ import net.shule.shulespotions.Blocks.ModBlockEntities;
 import net.shule.shulespotions.BrewingSystem.BrewingLiquid;
 import net.shule.shulespotions.BrewingSystem.PotionLiquid;
 import net.shule.shulespotions.Client.DrinkHudOverlay;
+import net.shule.shulespotions.Client.Tooltip.ClientBottleTooltip;
 import net.shule.shulespotions.Fluids.ModFluidTypes;
 import net.shule.shulespotions.Blocks.Renders.BasicCauldronRender;
 import net.shule.shulespotions.Items.Custom.Bottles.AbstractBottleItem;
+import net.shule.shulespotions.Items.Custom.Bottles.BottleTooltipComponent;
 import net.shule.shulespotions.Items.ModItems;
 
 
@@ -53,6 +56,11 @@ public class ShulesPotionsClient {
         });
     }
 
+
+    @SubscribeEvent
+    static void onRegisterTooltipComponents(RegisterClientTooltipComponentFactoriesEvent event) {
+        event.register(BottleTooltipComponent.class, ClientBottleTooltip::new);
+    }
 
     @SubscribeEvent
     static void onRegisterGuiLayers(RegisterGuiLayersEvent event) {

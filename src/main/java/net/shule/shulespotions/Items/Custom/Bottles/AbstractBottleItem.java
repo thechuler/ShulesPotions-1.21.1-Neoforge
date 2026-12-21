@@ -2,10 +2,9 @@ package net.shule.shulespotions.Items.Custom.Bottles;
 
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
-import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -85,30 +84,25 @@ public abstract class AbstractBottleItem extends Item {
     }
 
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+    public @NotNull Optional<TooltipComponent> getTooltipImage(@NotNull ItemStack stack) {
         FluidStack fluid = getFluid(stack);
         if (fluid.isEmpty()) {
-            tooltip.add(Component.literal("Vacía (0 / " + this.capacity + " mB)").withStyle(ChatFormatting.GRAY));
-            return;
+            return Optional.empty();
         }
+        return PotionLiquid.from(fluid)
+                .map(potion -> BottleTooltipComponent.of(
+                        fluid.getAmount(),
+                        this.capacity,
+                        getPotionColor(stack),
+                        potion
+                ));
+    }
 
-        tooltip.add(Component.literal("Líquido: " + fluid.getAmount() + " / " + this.capacity + " mB")
-                .withStyle(ChatFormatting.AQUA));
-
-        PotionLiquid.from(fluid).ifPresent(potion -> {
-            int durationSec = potion.properties().durationTicks() / 20;
-            int level = potion.getAmplifier() + 1;
-            if (potion.resolvedEffects().isEmpty()) {
-                tooltip.add(Component.literal("Sin efectos").withStyle(ChatFormatting.DARK_GRAY));
-            } else {
-                for (Holder<MobEffect> effectHolder : potion.resolvedEffects()) {
-                    MobEffect effect = effectHolder.value();
-                    tooltip.add(Component.literal("- ")
-                            .append(effect.getDisplayName())
-                            .append(" " + level + " (" + durationSec + "s)")
-                            .withStyle(style -> style.withColor(effect.getColor())));
-                }
-            }
-        });
+    @Override
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+        if (getFluidAmount(stack) <= 0) {
+            tooltip.add(Component.translatable("tooltip.shulespotions.bottle.empty")
+                    .withStyle(ChatFormatting.GRAY));
+        }
     }
 }
