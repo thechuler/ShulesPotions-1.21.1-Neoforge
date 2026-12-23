@@ -26,6 +26,7 @@ import net.shule.shulespotions.Blocks.Entities.BasicCauldronBE;
 import net.shule.shulespotions.Cauldron.CauldronActions.Custom.DropItemAction;
 import net.shule.shulespotions.Cauldron.CauldronVisualConfig;
 import net.shule.shulespotions.Registries.Custom.CauldronAction;
+import net.shule.shulespotions.Util.ColorUtils;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
 
@@ -57,14 +58,22 @@ public class BasicCauldronRender implements BlockEntityRenderer<BasicCauldronBE>
 
         FluidStack stack = be.getFluidTank().getFluid();
         IClientFluidTypeExtensions ext = IClientFluidTypeExtensions.of(stack.getFluid());
+        float time = (be.getLevel() != null ? be.getLevel().getGameTime() : 0) + partialTick;
+        float finishing = be.getFinishingProgress(partialTick);
+
         int color = resolveLiquidColor(be, stack, ext);
+        if (finishing > 0f) {
+            float pulse = ((float) Math.sin(time * (0.8f + finishing * 1.2f)) * 0.5f + 0.5f) * finishing * 0.65f;
+            color = ColorUtils.lerpColor(color, 0xFFFFFFFF, pulse);
+        }
+
         float liquidY = computeLiquidY(be);
 
         renderLiquid(be, stack, ext, color, liquidY, poseStack, buffer, packedLight);
 
         if (be.getState() == BasicCauldronBE.CauldronState.BREWING) {
-            renderItems(be, liquidY, partialTick, poseStack, buffer);
-            renderBeams(be, color, liquidY, poseStack, buffer);
+            renderItems(be, liquidY, time, finishing, poseStack, buffer);
+            renderBeams(be, color, liquidY, finishing, poseStack, buffer);
         }
     }
 
@@ -135,7 +144,7 @@ public class BasicCauldronRender implements BlockEntityRenderer<BasicCauldronBE>
         return (color & 0xFF000000) == 0 ? (0xFF000000 | color) : color;
     }
 
-    private void renderItems(BasicCauldronBE be, float liquidY, float partialTick, PoseStack poseStack, MultiBufferSource buffer) {
+    private void renderItems(BasicCauldronBE be, float liquidY, float time, float finishing, PoseStack poseStack, MultiBufferSource buffer) {
         this.itemsBuffer.clear();
         for (CauldronAction action : be.getActions()) {
             if (action instanceof DropItemAction(Holder<Item> item)) {
@@ -144,17 +153,19 @@ public class BasicCauldronRender implements BlockEntityRenderer<BasicCauldronBE>
         }
         if (this.itemsBuffer.isEmpty()) return;
 
-        float time = (be.getLevel() != null ? be.getLevel().getGameTime() : 0) + partialTick;
         float radius = be.getVisualConfig().itemRotationRadius();
         int count = this.itemsBuffer.size();
+        float extraSpin = finishing * finishing * 10.0f;
 
         for (int i = 0; i < count; i++) {
             ItemStack stack = this.itemsBuffer.get(i);
 
-            float angle = (i * TWO_PI / count) + (time * 0.03f);
+            float angle = (i * TWO_PI / count) + (time * 0.03f) + extraSpin;
             float x = 0.5f + (float) Math.cos(angle) * radius;
             float z = 0.5f + (float) Math.sin(angle) * radius;
-            float y = liquidY - 0.01f + (float) Math.sin(time * 0.05f + i) * 0.015f;
+            float bobSpeed = 0.05f + finishing * 0.35f;
+            float bobAmp = 0.015f + finishing * 0.02f;
+            float y = liquidY - 0.01f + (float) Math.sin(time * bobSpeed + i) * bobAmp;
 
             poseStack.pushPose();
             poseStack.translate(x, y, z);
@@ -177,7 +188,7 @@ public class BasicCauldronRender implements BlockEntityRenderer<BasicCauldronBE>
         }
     }
 
-    private void renderBeams(BasicCauldronBE be, int color, float liquidY, PoseStack poseStack, MultiBufferSource buffer) {
+    private void renderBeams(BasicCauldronBE be, int color, float liquidY, float finishing, PoseStack poseStack, MultiBufferSource buffer) {
         CauldronVisualConfig visual = be.getVisualConfig();
         float w = visual.beamWidth();
         float minX = 0.5f - w;

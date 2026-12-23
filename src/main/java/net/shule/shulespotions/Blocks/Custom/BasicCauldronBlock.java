@@ -17,6 +17,8 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -28,9 +30,11 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import net.shule.shulespotions.Blocks.Entities.BasicCauldronBE;
+import net.shule.shulespotions.Blocks.ModBlockEntities;
 import net.shule.shulespotions.Cauldron.CauldronActions.Custom.DropItemAction;
 import net.shule.shulespotions.Cauldron.CauldronConfig;
 import net.shule.shulespotions.Cauldron.CauldronVisualConfig;
+import net.shule.shulespotions.Cauldron.InstabilityEvent;
 import net.shule.shulespotions.DataMaps.ModDataMaps;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -42,6 +46,7 @@ public class BasicCauldronBlock extends BaseEntityBlock {
     public final CauldronConfig cauldronConfigs;
 
     public final CauldronVisualConfig cauldronVisualConfig;
+    public final  InstabilityEvent instabilityEvent;
 
     private static final VoxelShape INSIDE = box(2.0D, 3.0D, 2.0D, 14.0D, 16.0D, 14.0D);
 
@@ -59,11 +64,12 @@ public class BasicCauldronBlock extends BaseEntityBlock {
     public static final MapCodec<BasicCauldronBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             propertiesCodec(),
             CauldronConfig.CODEC.fieldOf("config").forGetter(b -> b.cauldronConfigs)
-    ).apply(instance, (properties, config) -> new BasicCauldronBlock(properties, config, CauldronVisualConfig.DEFAULT)));
+    ).apply(instance, (properties, config) -> new BasicCauldronBlock(properties, config, CauldronVisualConfig.DEFAULT,InstabilityEvent.NONE)));
 
 
-    public BasicCauldronBlock(Properties properties, CauldronConfig cauldronConfigs, CauldronVisualConfig cauldronVisualConfig) {
+    public BasicCauldronBlock(Properties properties, CauldronConfig cauldronConfigs, CauldronVisualConfig cauldronVisualConfig, InstabilityEvent event) {
         super(properties);
+        this.instabilityEvent = event != null ? event : InstabilityEvent.NONE;
         this.cauldronVisualConfig = cauldronVisualConfig;
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
         this.cauldronConfigs = cauldronConfigs;
@@ -95,6 +101,12 @@ public class BasicCauldronBlock extends BaseEntityBlock {
     }
 
     @Override
+    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(@NotNull Level level, @NotNull BlockState state, @NotNull BlockEntityType<T> blockEntityType) {
+        return createTickerHelper(blockEntityType, ModBlockEntities.BASIC_CAULDRON_BE.get(),
+                level.isClientSide ? BasicCauldronBE::clientTick : BasicCauldronBE::serverTick);
+    }
+
+    @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {
         return CODEC;
     }
@@ -107,8 +119,9 @@ public class BasicCauldronBlock extends BaseEntityBlock {
 
     @Override
     protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack stack, @NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, Player player, @NotNull InteractionHand hand, BlockHitResult hitResult) {
-
-
+        if (level.getBlockEntity(pos) instanceof BasicCauldronBE cauldron && cauldron.isFinishing()) {
+            return ItemInteractionResult.CONSUME;
+        }
 
         if (FluidUtil.interactWithFluidHandler(player, hand, level, pos, hitResult.getDirection())) {
             return ItemInteractionResult.sidedSuccess(level.isClientSide());

@@ -9,6 +9,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.shule.shulespotions.Blocks.Custom.BasicCauldronBlock;
 import net.shule.shulespotions.Cauldron.CauldronConfig;
 import net.shule.shulespotions.Cauldron.CauldronVisualConfig;
+import net.shule.shulespotions.Cauldron.InstabilityEvent;
 import net.shule.shulespotions.Items.ModItems;
 import net.shule.shulespotions.ShulesPotions;
 
@@ -21,7 +22,7 @@ public class ModBlocks {
     public static final DeferredBlock<BasicCauldronBlock> IRON_CAULDRON = registerBlock("potion_cauldron",
             () -> new BasicCauldronBlock(
                     BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON),
-                    CauldronConfig.builder().build(), CauldronVisualConfig.DEFAULT
+                    CauldronConfig.builder().build(), CauldronVisualConfig.DEFAULT, InstabilityEvent.NONE
             ));
 
 

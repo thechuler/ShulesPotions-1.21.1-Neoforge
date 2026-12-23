@@ -61,6 +61,7 @@ public final class PotionNameGenerator {
         } else {
             combined = noun.copy();
         }
+        pickAmplifier(props).ifPresent(amp -> combined.append(" ").append(amp));
 
         return applyStyle(combined, props);
     }
@@ -124,5 +125,16 @@ public final class PotionNameGenerator {
 
     private static Component pickTranslatable(String keyPrefix, List<String> ids, RandomSource random) {
         return Component.translatable(keyPrefix + ids.get(random.nextInt(ids.size())));
+    }
+
+    private static Optional<Component> pickAmplifier(AlchemicalProperties properties){
+        int amplifier = properties.getStat(ModAlchemicalStats.PURITY);
+        if(amplifier <= 1) {
+            return Optional.empty();
+        }
+        if (amplifier <= 10){
+            return Optional.of(Component.translatable("enchantment.level." + amplifier));
+        }
+        return Optional.of(Component.literal(String.valueOf(amplifier)));
     }
 }
